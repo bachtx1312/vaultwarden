@@ -7,10 +7,10 @@
   openssl,
   ...
 }:
-(vaultwarden.override { inherit dbBackend; }).overrideAttrs (old: rec {
+(vaultwarden.override { inherit dbBackend; }).overrideAttrs (old: {
   src = pkgs.lib.cleanSource ./.;
   cargoDeps = rustPlatform.importCargoLock {
-    lockFile = src + ./Cargo.lock;
+    lockFile = ./Cargo.lock;
     allowBuiltinFetchGit = true;
   };
   nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkg-config ];
