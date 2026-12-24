@@ -2,13 +2,12 @@
   rustPlatform,
   vaultwarden,
   dbBackend ? "postgresql",
-  src ? ./.,
   ...
 }:
 (vaultwarden.override { inherit dbBackend; }).overrideAttrs (old: {
-  inherit src;
+  src = ./.;
   cargoDeps = rustPlatform.importCargoLock {
-    lockFile = src + "/Cargo.lock";
+    lockFile = ./Cargo.lock;
     allowBuiltinFetchGit = true;
   };
 })
